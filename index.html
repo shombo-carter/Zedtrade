@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zambia Retail Deals & Promotions Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- SECRET ADMIN PANEL -->
+    <div id="admin-zone" class="hidden-panel">
+        <p>🔑 Owner Dashboard | Data Cost: <span id="mb-counter">0.0</span> MB (~<span id="kwacha-counter">K0.00</span>)</p>
+    </div>
+
+    <!-- GLOBAL TOP BAR -->
+    <div class="global-top-bar">
+        <div class="top-bar-left">
+            <span>Hi! <strong id="gatekeeper-login-btn" style="color:#3665f3; cursor:pointer;">Sign in</strong> or <span style="color:#3665f3; cursor:pointer;">register</span></span>
+            <span>Weekly Specials</span>
+            <span>Store Locator</span>
+            <span>Help & Contact</span>
+        </div>
+        <div class="top-bar-right">
+            <span>List an Ad</span>
+            <span>Watchlist</span>
+            <span id="auth-status-text">My Account</span>
+            <span>🔔</span>
+            <span>🛒</span>
+            <span class="owner-branding">Shombo</span>
+        </div>
+    </div>
+
+    <!-- SEARCH HEADER -->
+    <header class="ebay-header">
+        <div class="header-container">
+            <!-- Neutral Custom Identity Logo -->
+            <h1 id="main-title" class="custom-logo">
+                <span class="z">Z</span><span class="m">m</span><span class="b">Trade</span>
+            </h1>
+            
+            <div class="search-flex-container">
+                <button class="category-dropdown">All Retailers ▼</button>
+                <div class="search-input-wrapper">
+                    <input type="text" placeholder="Search for products, brands, or promotions" class="search-bar-input">
+                </div>
+                <select class="category-select">
+                    <option>All Categories</option>
+                    <option>Groceries & Food</option>
+                    <option>Clothing & Apparel</option>
+                    <option>Electronics</option>
+                </select>
+                <button class="search-submit-btn">Search</button>
+            </div>
+            <span class="advanced-link">Advanced</span>
+        </div>
+    </header>
+
+    <div class="sub-nav-links">
+        <a href="https://wa.me/260974108926" target="_blank" class="partner-wa-link">💬 Direct WhatsApp Business Integration</a>
+    </div>
+
+    <!-- MAIN PRODUCT FEED -->
+    <main class="ebay-feed-container">
+        <h2>Active Local Promotions & Supermarket Deals</h2>
+        
+        <div class="ebay-grid">
+            <!-- Retailer 1: Shoprite Zambia -->
+            <div class="ebay-card" data-size="1.8">
+                <div class="image-placeholder icon-shoprite">🛒</div>
+                <div class="product-details">
+                    <a href="https://www.shoprite.co.zm" target="_blank" class="product-title">Shoprite Zambia - Weekly Combo Rollouts & Essential Groceries</a>
+                    <div class="product-condition">Fresh Stock & Household Goods</div>
+                    <div class="product-price">K150.00 Meal Pack Specials</div>
+                    <div class="product-shipping">In-Store Pickup Only · Multi-branch Coverage</div>
+                    <div class="bidding-info"><span class="promo-tag">Big Red Friday Deals Active</span></div>
+                </div>
+            </div>
+
+            <!-- Retailer 2: Choppies Zambia -->
+            <div class="ebay-card" data-size="1.6">
+                <div class="image-placeholder icon-choppies">🍎</div>
+                <div class="product-details">
+                    <a href="#" class="product-title">Choppies Supermarkets - Super Value Bulk Hamper Promotions</a>
+                    <div class="product-condition">Bulk Pantry Staples</div>
+                    <div class="product-price">Dynamic Local Savings Tier</div>
+                    <div class="product-shipping">Available Nationwide across Zambia</div>
+                    <div class="bidding-info"><strong>Promotion Ends This Sunday</strong></div>
+                </div>
+            </div>
+
+            <!-- Retailer 3: PEP Zambia -->
+            <div class="ebay-card" data-size="1.5">
+                <div class="image-placeholder icon-pep">👕</div>
+                <div class="product-details">
+                    <a href="#" class="product-title">PEP Zambia - Back-to-School Uniforms & Affordable Family Apparel</a>
+                    <div class="product-condition">Brand New Clothing</div>
+                    <div class="product-price">Lowest Prices Guaranteed</div>
+                    <div class="product-shipping">Available at all local PEP outlets</div>
+                    <div class="bidding-info"><span class="promo-tag">Lay-by Payment Options Available</span></div>
+                </div>
+            </div>
+
+            <!-- Existing Marketplace Links remain for comparison -->
+            <div class="ebay-card" d...
