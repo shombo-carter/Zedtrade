@@ -1,0 +1,128 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #333333;
+    margin: 0;
+    padding: 0;
+}
+
+/* Hidden Owner Dashboard Panel */
+.hidden-panel {
+    display: none; 
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1f2430;
+    border: 2px solid #00ffcc;
+    color: #00ffcc;
+    padding: 12px 30px;
+    border-radius: 40px;
+    font-family: monospace;
+    font-weight: bold;
+    z-index: 9999;
+}
+
+/* Global Navigation Header Elements */
+.global-top-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 30px;
+    font-size: 12px;
+    border-bottom: 1px solid #e5e5e5;
+    color: #555555;
+}
+.global-top-bar span { margin-right: 15px; cursor: pointer; }
+.top-bar-right { display: flex; align-items: center; }
+.owner-branding { font-weight: bold; color: #333333; }
+
+.ebay-header {
+    padding: 15px 30px;
+    border-bottom: 1px solid #e5e5e5;
+}
+.header-container {
+    display: flex;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Custom Independent Platform Logo Identity */
+.custom-logo {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 0 25px 0 0;
+    cursor: pointer;
+}
+.custom-logo .z { color: #0064d2; }
+.custom-logo .m { color: #e53238; }
+.custom-logo .bTrade { color: #333333; font-weight: 400; }
+
+/* Functional Search Infrastructure */
+.search-flex-container {
+    display: flex;
+    flex-grow: 1;
+    border: 2px solid #333333;
+    align-items: center;
+    height: 40px;
+    background-color: #fff;
+}
+.category-dropdown {
+    background: none; border: none; padding: 0 15px; font-size: 14px; color: #555; cursor: pointer;
+}
+.search-input-wrapper { flex-grow: 1; display: flex; }
+.search-bar-input {
+    width: 100%; border: none; padding: 5px 10px; font-size: 16px; outline: none;
+}
+.category-select {
+    border: none; border-left: 1px solid #cccccc; height: 100%; background: #f7f7f7; padding: 0 10px; outline: none; font-size: 14px;
+}
+.search-submit-btn {
+    background-color: #3665f3; color: white; border: none; height: 100%; padding: 0 40px; font-weight: bold; font-size: 16px; cursor: pointer;
+}
+.advanced-link { font-size: 12px; color: #555; margin-left: 15px; cursor: pointer; }
+
+.sub-nav-links { max-width: 1400px; margin: 15px auto; padding: 0 30px; }
+.partner-wa-link { color: #25D366; font-weight: bold; text-decoration: none; font-size: 14px; }
+.partner-wa-link:hover { text-decoration: underline; }
+
+/* Grid Listing Cards Styles */
+.ebay-feed-container { max-width: 1400px; margin: 30px auto; padding: 0 30px; }
+.ebay-feed-container h2 { font-size: 22px; font-weight: normal; margin-bottom: 20px; }
+.ebay-grid { display: flex; flex-direction: column; gap: 20px; }
+
+.ebay-card { display: flex; background: #ffffff; border-bottom: 1px solid #e5e5e5; padding-bottom: 20px; }
+.image-placeholder {
+    width: 180px; height: 180px; background-color: #f5f5f5; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 44px; min-width: 180px;
+}
+
+/* Distinct Branding Highlights for Local Supermarkets */
+.icon-shoprite { background-color: #ffebee; color: #d32f2f; }
+.icon-choppies { background-color: #e8f5e9; color: #2e7d32; }
+.icon-pep { background-color: #e3f2fd; color: #0288d1; }
+
+.product-details { padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.product-title { font-size: 17px; color: #0012ff; text-decoration: none; }
+.product-title:hover { text-decoration: underline; }
+.product-condition { font-size: 12px; color: #767676; }
+.product-price { font-size: 19px; font-weight: bold; color: #333333; margin-top: 4px; }
+.product-shipping { font-size: 12px; color: #767676; }
+.bidding-info { font-size: 12px; color: #333333; margin-top: 4px; }
+.promo-tag { background-color: #f5af02; color: #333; padding: 2px 6px; font-weight: bold; border-radius: 3px; font-size: 11px; }
+
+/* Secure Auth Overlay Panels */
+.modal-overlay {
+    display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(255,255,255,0.9); z-index: 10000; justify-content: center; align-items: center;
+}
+.modal-card {
+    background: #ffffff; border: 1px solid #e5e5e5; padding: 40px; border-radius: 4px; width: 90%; max-width: 450px; text-align: center;
+}
+.modal-card h3 { font-size: 26px; font-weight: bold; margin-bottom: 20px; }
+.provider-btn {
+    display: block; width: 100%; padding: 12px; margin: 10px 0; border-radius: 25px; font-weight: bold; font-size: 15px; cursor: pointer; border: 1px solid #333;
+}
+.google { background-color: #fff; color: #333; }
+.apple { background-color: #000; color: #fff; }
+.base-email { background-color: #3665f3; color: #fff; border: none; }
+.modal-close { background: transparent; color: #3665f3; border: none; margin-top: 15px; cursor: pointer;}
