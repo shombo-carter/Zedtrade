@@ -1,0 +1,100 @@
+// Paste your authorized unique web config credentials generated inside Firebase Console here
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "YOUR_ID",
+    appId: "YOUR_APP_ID"
+};
+
+if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+}
+const auth = firebase.auth();
+
+const loginBtn = document.getElementById('gatekeeper-login-btn');
+const authModal = document.getElementById('secure-auth-modal');
+const closeModal = document.getElementById('btn-close-modal');
+const statusText = document.getElementById('auth-status-text');
+
+loginBtn.addEventListener('click', () => authModal.style.display = 'flex');
+closeModal.addEventListener('click', () => authModal.style.display = 'none');
+
+// 1. GMAIL PROVIDER LOGIN FLOW
+document.getElementById('btn-google').addEventListener('click', () => {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider).then(() => authModal.style.display = 'none');
+});
+
+// 2. ICLOUD / APPLE PROVIDER LOGIN FLOW
+document.getElementById('btn-apple').addEventListener('click', () => {
+    const provider = new firebase.auth.OAuthProvider('apple.com');
+    provider.addScope('email');
+    auth.signInWithPopup(provider).then(() => authModal.style.display = 'none');
+});
+
+// 3. BASE EMAIL LOGIC
+document.getElementById('btn-email').addEventListener('click', () => {
+    let email = prompt("Enter your email address:");
+    let password = prompt("Enter password:");
+    if(email && password) {
+        auth.signInWithEmailAndPassword(email, password).catch(err => {
+            if(err.code === 'auth/user-not-found') {
+                auth.createUserWithEmailAndPassword(email, password);
+            }
+        });
+    }
+});
+
+auth.onAuthStateChanged((user) => {
+    if (user) {
+        statusText.innerText = `Hi, ${user.email.split('@')[0]}`;
+        loginBtn.innerText = "Sign Out";
+        loginBtn.onclick = () => auth.signOut();
+    } else {
+        statusText.innerText = "My Account";
+        loginBtn.innerText = "Sign in";
+        loginBtn.onclick = () => authModal.style.display = 'flex';
+    }
+});
+
+// SECRET ADMIN REVEAL SYSTEM: Click 'ZmTrade' logo 3 times fast to view MB calculation
+const KWACHA_PER_MB = 0.05; 
+let totalMBUsed = 0.5;
+const mbDisplay = document.getElementById('mb-counter');
+const kwachaDisplay = document.getElementById('kwacha-counter');
+const adminZone = document.getElementById('admin-zone');
+const secretTrigger = document.getElementById('main-title');
+let clickCount = 0;
+
+secretTrigger.addEventListener('click', () => {
+    clickCount++;
+    if (clickCount === 3) {
+        adminZone.style.display = 'block';
+    }
+    setTimeout(() => { clickCount = 0; }, 3000);
+});
+
+function updateDataCalculator() {
+    let calculatedKwacha = totalMBUsed * KWACHA_PER_MB;
+    if(mbDisplay && kwachaDisplay) {
+        mbDisplay.innerText = totalMBUsed.toFixed(1);
+        kwachaDisplay.innerText = "K" + calculatedKwacha.toFixed(2);
+    }
+}
+
+const cards = document.querySelectorAll('.ebay-card');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            let cardWeight = parseFloat(entry.target.getAttribute('data-size'));
+            totalMBUsed += cardWeight;
+            updateDataCalculator();
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.2 });
+
+cards.forEach(card => observer.observe(card));
+updateDataCalculator();
